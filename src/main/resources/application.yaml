@@ -1,0 +1,68 @@
+spring:
+  application:
+    name: kubevision-3d
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/kubevision
+    username: postgres
+    password: 2745
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        format_sql: true
+
+  redis:
+    host: localhost
+    port: 6379
+    timeout: 2000ms
+
+  kafka:
+    bootstrap-servers: localhost:9092
+    consumer:
+      group-id: kubevision-consumer
+      auto-offset-reset: earliest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
+      properties:
+        spring.json.trusted.packages: "*"
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+
+server:
+  port: 8080
+
+kubevision:
+  jwt:
+    secret: your-256-bit-secret-key-change-this-in-production
+    expiration: 86400000 # 24 hours
+
+  providers:
+    kind:
+      grafana-url: http://localhost:3000
+      kubeconfig: C:\Users\rohit\.kube\config
+    minikube:
+      grafana-url: http://localhost:3000
+      kubeconfig: ~/.kube/config
+    eks:
+      grafana-url: https://grafana.eks.company.com
+      region: us-east-1
+
+  cicd:
+    jenkins:
+      url: http://localhost:8081
+      username: admin
+      token: your-jenkins-token
+    github:
+      token: your-github-token
+
+logging:
+  level:
+    com.kubevision: DEBUG
+    io.fabric8.kubernetes: INFO
